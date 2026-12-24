@@ -1,0 +1,223 @@
+---
+import { Image } from 'astro:assets';
+import { projects } from '../data/cv';
+import SectionTitle from './SectionTitle.astro';
+import musicCard from '../assets/motif-music-card.png';
+import sampler from '../assets/motif-sampler.png';
+import feedLight from '../assets/motif-feed-light.png';
+import feedDark from '../assets/motif-feed-dark.png';
+
+const { motif, skills } = projects;
+const feedAlt = 'The Feed screen of Motif: a grid of generated designs, such as music cards and buttons';
+---
+
+<section id="projects" aria-labelledby="projects-title">
+  <SectionTitle id="projects-title" color="primary">Projects</SectionTitle>
+  <div class="projects">
+    <article class="project">
+      <div class="stage previews">
+        <Image
+          src={sampler}
+          alt='Design made by Motif: a card titled "Weekend Plans"'
+          class="design left"
+          widths={[240, 480]}
+          sizes="(min-width: 840px) 170px, 36vw"
+          quality={80}
+        />
+        <Image
+          src={musicCard}
+          alt='Design made by Motif: a glass music card titled "Midnight Player"'
+          class="design right"
+          widths={[240, 480]}
+          sizes="(min-width: 840px) 170px, 36vw"
+          quality={80}
+        />
+        <Image src={feedLight} alt={feedAlt} class="feed feed-light" widths={[260, 520]} sizes="220px" quality={80} />
+        <Image src={feedDark} alt={feedAlt} class="feed feed-dark" widths={[260, 520]} sizes="220px" quality={80} />
+      </div>
+      <div class="project-text">
+        <h3><a href={motif.url}>{motif.name}</a></h3>
+        <p class="status">{motif.status}</p>
+        <p>{motif.text}</p>
+        <ul class="pills">{motif.tech.map((item) => <li>{item}</li>)}</ul>
+      </div>
+    </article>
+    <article class="project">
+      <div class="stage steps">
+        <ol>{skills.steps.map((step) => <li>{step}</li>)}</ol>
+      </div>
+      <div class="project-text">
+        <h3><a href={skills.url}>{skills.name}</a></h3>
+        <p>{skills.text}</p>
+        <ul class="pills">{skills.tech.map((item) => <li>{item}</li>)}</ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .projects {
+    display: grid;
+    gap: 16px;
+  }
+  .project {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+    border-radius: 28px;
+    background: var(--md-sys-color-surface-container);
+    transition: border-radius var(--md-sys-motion-spring-default-spatial);
+  }
+  .project:hover {
+    border-radius: 48px;
+  }
+  .project:focus-within {
+    outline: 3px solid var(--md-sys-color-secondary);
+    outline-offset: 2px;
+  }
+  .stage {
+    overflow: hidden;
+  }
+  .previews {
+    position: relative;
+    height: 360px;
+    background: var(--md-sys-color-secondary-container);
+  }
+  .previews img {
+    position: absolute;
+    height: auto;
+    transition: transform var(--md-sys-motion-spring-default-spatial);
+  }
+  .design {
+    top: 72px;
+    width: 36%;
+    border-radius: 20px;
+  }
+  .left {
+    left: 3%;
+    transform: rotate(-10deg);
+  }
+  .right {
+    right: 3%;
+    transform: rotate(10deg);
+  }
+  .feed {
+    top: 28px;
+    left: 50%;
+    width: min(50%, 220px);
+    border: 5px solid var(--md-sys-color-inverse-surface);
+    border-radius: 30px;
+    transform: translateX(-50%);
+  }
+  .project:hover .left {
+    transform: translateX(-6%) rotate(-14deg);
+  }
+  .project:hover .right {
+    transform: translateX(6%) rotate(14deg);
+  }
+  .project:hover .feed {
+    transform: translate(-50%, -10px);
+  }
+  /* The screenshot follows the light or dark mode of the page. */
+  .feed-dark {
+    display: none;
+  }
+  :global(:root[data-scheme='dark']) .feed-light {
+    display: none;
+  }
+  :global(:root[data-scheme='dark']) .feed-dark {
+    display: block;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-scheme='light'])) .feed-light {
+      display: none;
+    }
+    :global(:root:not([data-scheme='light'])) .feed-dark {
+      display: block;
+    }
+  }
+  .steps {
+    display: grid;
+    align-content: center;
+    padding: 24px;
+    background: var(--md-sys-color-tertiary-container);
+  }
+  .steps ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  .steps li {
+    counter-increment: step;
+    padding: 8px 16px 8px 10px;
+    border-radius: 999px;
+    background: var(--md-sys-color-surface-container-lowest);
+    color: var(--md-sys-color-on-surface);
+    font-weight: 600;
+  }
+  .steps li::before {
+    content: counter(step);
+    display: inline-block;
+    min-width: 1.6em;
+    margin-right: 8px;
+    border-radius: 999px;
+    background: var(--md-sys-color-tertiary);
+    color: var(--md-sys-color-on-tertiary);
+    text-align: center;
+  }
+  .project-text {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+  }
+  .project-text .pills {
+    margin-top: auto;
+    padding-top: 8px;
+  }
+  h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+  h3 a:focus-visible {
+    outline: none;
+  }
+  .project:hover h3 a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  .status {
+    align-self: start;
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  @media (min-width: 840px) {
+    .projects {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .steps {
+      min-height: 360px;
+    }
+  }
+  @media (min-width: 1200px) {
+    .steps ol {
+      gap: 12px 6px;
+      font-size: 1.125rem;
+    }
+  }
+</style>

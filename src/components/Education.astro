@@ -1,0 +1,40 @@
+---
+import { certifications, education } from '../data/cv';
+import Icon from './Icon.astro';
+import SectionTitle from './SectionTitle.astro';
+import Sticker from './Sticker.astro';
+---
+
+<section id="education" aria-labelledby="education-title">
+  <SectionTitle id="education-title" color="secondary">Education</SectionTitle>
+  <ul class="stack">
+    <li class="row">
+      <Sticker shape="9-sided-cookie" color="primary"><Icon name="school" /></Sticker>
+      <div>
+        <h3>{education.degree}</h3>
+        <p>{education.school}, {education.result}</p>
+        <p class="date">{education.period}</p>
+      </div>
+    </li>
+    {
+      certifications.map((item) => (
+        <li class="row">
+          <Sticker shape="4-leaf-clover" color="secondary">
+            <Icon name="workspace_premium" />
+          </Sticker>
+          <div>
+            <h3>{item.name}</h3>
+            {item.detail && <p>{item.detail}</p>}
+            <p class="date">{item.date}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .date {
+    color: var(--md-sys-color-on-surface-variant);
+  }
+</style>

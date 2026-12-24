@@ -1,0 +1,9 @@
+---
+interface Props {
+  id: string;
+  color: 'primary' | 'secondary' | 'tertiary';
+}
+const { id, color } = Astro.props;
+---
+
+<h2 {id} class={`section-title on-${color}`}><slot /></h2>

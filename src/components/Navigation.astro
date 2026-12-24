@@ -1,0 +1,120 @@
+---
+import Icon from './Icon.astro';
+
+const items = [
+  { section: 'about', label: 'About', icon: 'person' },
+  { section: 'skills', label: 'Skills', icon: 'code' },
+  { section: 'experience', label: 'Work', icon: 'work' },
+  { section: 'projects', label: 'Projects', icon: 'apps' },
+  { section: 'contact', label: 'Contact', icon: 'mail' },
+];
+---
+
+<div class="bar needs-js">
+  <m3e-nav-bar aria-label="Sections">
+    {
+      items.map(({ section, label, icon }) => (
+        <m3e-nav-item href={`#${section}`} data-section={section}>
+          <span slot="icon" class="icon"><Icon name={icon} /></span>
+          <span slot="selected-icon" class="icon"><Icon name={`${icon}_fill`} /></span>
+          {label}
+        </m3e-nav-item>
+      ))
+    }
+  </m3e-nav-bar>
+</div>
+
+<div class="rail needs-js">
+  <m3e-nav-rail aria-label="Sections">
+      {
+        items.map(({ section, label, icon }) => (
+          <m3e-nav-item href={`#${section}`} data-section={section}>
+            <span slot="icon" class="icon"><Icon name={icon} /></span>
+            <span slot="selected-icon" class="icon"><Icon name={`${icon}_fill`} /></span>
+            {label}
+          </m3e-nav-item>
+        ))
+      }
+  </m3e-nav-rail>
+  <button type="button" class="theme-button" popovertarget="theme-panel" aria-label="Colors">
+    <Icon name="palette" />
+  </button>
+</div>
+
+<button type="button" class="theme-button theme-button-top needs-js" popovertarget="theme-panel" aria-label="Colors">
+  <Icon name="palette" />
+</button>
+
+<script>
+  import '@m3e/web/nav-bar';
+  import '@m3e/web/nav-rail';
+  import '../scripts/navigation';
+</script>
+
+<style>
+  .bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 5;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--md-sys-color-surface-container);
+  }
+  m3e-nav-bar {
+    --m3e-nav-bar-vertical-item-width: 64px;
+    --m3e-nav-bar-height: 72px;
+  }
+  .rail {
+    display: none;
+  }
+  .theme-button {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border: 0;
+    border-radius: 28px;
+    background: var(--md-sys-color-tertiary-container);
+    color: var(--md-sys-color-on-tertiary-container);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: border-radius var(--md-sys-motion-spring-fast-spatial);
+  }
+  .theme-button:hover {
+    border-radius: 18px;
+  }
+  .theme-button:active {
+    border-radius: 12px;
+  }
+  .theme-button-top {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 4;
+  }
+  @media (min-width: 600px) {
+    .bar,
+    .theme-button-top {
+      display: none;
+    }
+    .rail {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: var(--nav-start);
+      padding-block: 24px;
+      overflow-y: auto;
+    }
+    .rail .theme-button {
+      flex: none;
+      margin-inline: 20px;
+    }
+    m3e-nav-rail {
+      --m3e-nav-rail-compact-width: 96px;
+      --m3e-nav-rail-expanded-width: 220px;
+    }
+  }
+</style>

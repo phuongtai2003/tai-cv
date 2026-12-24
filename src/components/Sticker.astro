@@ -1,0 +1,24 @@
+---
+/** A Material shape. It morphs between `shape` and `morph` when `playful` is set. */
+interface Props {
+  shape: string;
+  color: 'primary' | 'secondary' | 'tertiary';
+  morph?: string;
+  playful?: boolean;
+  class?: string;
+}
+const { shape, color, morph, playful = false, class: className } = Astro.props;
+---
+
+<m3e-shape
+  name={playful ? 'circle' : shape}
+  class:list={['sticker', `sticker-${color}`, className]}
+  data-shape={playful ? shape : undefined}
+  data-morph={morph}
+  aria-hidden="true"><span class="sticker-content"><slot /></span></m3e-shape
+>
+
+<script>
+  import '@m3e/web/shape';
+  import '../scripts/stickers';
+</script>

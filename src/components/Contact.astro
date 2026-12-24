@@ -1,0 +1,94 @@
+---
+import { person } from '../data/cv';
+import { cvUrl } from '../data/links';
+import Icon from './Icon.astro';
+import SectionTitle from './SectionTitle.astro';
+
+const links = [
+  { icon: 'mail', label: 'Email', text: person.email, href: `mailto:${person.email}` },
+  { icon: 'work', label: 'LinkedIn', text: person.linkedinName, href: person.linkedin },
+  { icon: 'code', label: 'GitHub', text: 'phuongtai2003', href: person.github },
+  { icon: 'download', label: 'Download CV', text: 'PDF, one page', href: cvUrl, download: person.cvFile },
+];
+---
+
+<section id="contact" aria-labelledby="contact-title">
+  <SectionTitle id="contact-title" color="primary">Contact</SectionTitle>
+  <ul class="stack links">
+    {
+      links.map(({ icon, label, text, href, download }) => (
+        <li>
+          <a {href} {download} class="row">
+            <span class="icon">
+              <Icon name={icon} />
+            </span>
+            <span>
+              <strong>{label}</strong>
+              <span class="text" set:html={text.replace('@', '<wbr>@')} />
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .links li {
+    padding: 0;
+    background: none;
+  }
+  a {
+    border-radius: inherit;
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    text-decoration: none;
+    transition:
+      border-radius var(--md-sys-motion-spring-fast-spatial),
+      background-color var(--md-sys-motion-spring-default-effects);
+  }
+  a:hover {
+    border-radius: 28px;
+    background: color-mix(in srgb, var(--md-sys-color-on-primary-container) 8%, var(--md-sys-color-primary-container));
+  }
+  a:active {
+    border-radius: 40px;
+  }
+  .icon {
+    font-size: 1.75rem;
+  }
+  strong {
+    display: block;
+    font-size: 1.25rem;
+    font-variation-settings: 'ROND' 100;
+  }
+  .text {
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 400px) {
+    a {
+      gap: 16px;
+      padding-inline: 20px;
+    }
+    .text {
+      font-size: 0.9375rem;
+    }
+  }
+  @media (min-width: 960px) {
+    .links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .links li:nth-child(1) {
+      border-radius: 28px 8px 8px 8px;
+    }
+    .links li:nth-child(2) {
+      border-radius: 8px 28px 8px 8px;
+    }
+    .links li:nth-child(3) {
+      border-radius: 8px 8px 8px 28px;
+    }
+    .links li:nth-child(4) {
+      border-radius: 8px 8px 28px 8px;
+    }
+  }
+</style>

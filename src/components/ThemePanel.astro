@@ -1,0 +1,160 @@
+---
+import Sticker from './Sticker.astro';
+
+const themes = [
+  { id: 'lime-soda', name: 'Lime Soda' },
+  { id: 'bubblegum', name: 'Bubblegum' },
+  { id: 'tangerine', name: 'Tangerine' },
+  { id: 'blueberry', name: 'Blueberry' },
+];
+const schemes = [
+  { id: 'system', name: 'System' },
+  { id: 'light', name: 'Light' },
+  { id: 'dark', name: 'Dark' },
+];
+---
+
+<div id="theme-panel" popover role="dialog" aria-label="Colors">
+  <form>
+    <fieldset>
+      <legend>Theme</legend>
+      <div class="themes">
+        {
+          themes.map(({ id, name }) => (
+            <label data-theme={id}>
+              <input type="radio" name="theme" value={id} />
+              <Sticker shape="circle" color="primary" />
+              {name}
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Mode</legend>
+      <div class="schemes">
+        {
+          schemes.map(({ id, name }) => (
+            <label>
+              <input type="radio" name="scheme" value={id} />
+              <span>{name}</span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+  </form>
+</div>
+
+<script>
+  import '../scripts/theme';
+</script>
+
+<style>
+  #theme-panel {
+    inset: 80px 16px auto auto;
+    width: min(328px, calc(100vw - 32px));
+    margin: 0;
+    padding: 20px;
+    border: 0;
+    border-radius: 28px;
+    background: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.2);
+    opacity: 1;
+    scale: 1;
+    transform-origin: top right;
+    transition:
+      scale var(--md-sys-motion-spring-fast-spatial),
+      opacity var(--md-sys-motion-spring-fast-effects);
+  }
+  @starting-style {
+    #theme-panel:popover-open {
+      opacity: 0;
+      scale: 0.8;
+    }
+  }
+  form {
+    display: grid;
+    gap: 20px;
+  }
+  fieldset {
+    padding: 0;
+    border: 0;
+  }
+  legend {
+    margin-bottom: 8px;
+    padding: 0;
+    font-weight: 600;
+  }
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+  label {
+    position: relative;
+    cursor: pointer;
+  }
+  label:has(:focus-visible) {
+    outline: 3px solid var(--md-sys-color-secondary);
+    outline-offset: 2px;
+  }
+  .themes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .themes label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 56px;
+    padding: 8px 10px;
+    font-size: 0.9375rem;
+    border-radius: 16px;
+    background: var(--md-sys-color-background);
+    color: var(--md-sys-color-on-background);
+    font-weight: 500;
+  }
+  .themes label:has(:checked) {
+    font-weight: 700;
+  }
+  .themes :global(.sticker) {
+    --m3e-shape-size: 32px;
+    --m3e-shape-container-color: var(--md-sys-color-primary);
+  }
+  .schemes {
+    display: flex;
+    gap: 2px;
+  }
+  .schemes label {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    height: 48px;
+    border-radius: 8px;
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+    font-weight: 600;
+    transition: border-radius var(--md-sys-motion-spring-fast-spatial);
+  }
+  .schemes label:first-child {
+    border-start-start-radius: 24px;
+    border-end-start-radius: 24px;
+  }
+  .schemes label:last-child {
+    border-start-end-radius: 24px;
+    border-end-end-radius: 24px;
+  }
+  .schemes label:has(:checked) {
+    border-radius: 24px;
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+  }
+  @media (min-width: 600px) {
+    #theme-panel {
+      inset: auto auto 24px calc(var(--nav-start) + 8px);
+      transform-origin: bottom left;
+    }
+  }
+</style>

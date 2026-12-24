@@ -1,0 +1,93 @@
+---
+import { jobs } from '../data/cv';
+import SectionTitle from './SectionTitle.astro';
+---
+
+<section id="experience" aria-labelledby="experience-title">
+  <SectionTitle id="experience-title" color="tertiary">Experience</SectionTitle>
+  <ol class="stack">
+    {
+      jobs.map((job) => (
+        <li class:list={['job', { current: job.current }]}>
+          <div class="job-head">
+            <h3>{job.company}</h3>
+            <p class="job-title">{job.title}</p>
+            <p class="job-period">
+              {job.period}
+              {job.note && ` (${job.note.toLowerCase()})`}
+            </p>
+            {job.highlights && (
+              <ul class="highlights">
+                {job.highlights.map((highlight) => (
+                  <li>{highlight}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <ul class="points">
+            {job.points.map((point) => (
+              <li>{point}</li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .job {
+    display: grid;
+    gap: 16px 32px;
+    padding: 24px;
+  }
+  .job.current {
+    background: var(--md-sys-color-tertiary-container);
+    color: var(--md-sys-color-on-tertiary-container);
+  }
+  .job-title {
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .job-period {
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .current .job-period {
+    color: inherit;
+  }
+  .highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 0;
+    list-style: none;
+  }
+  .highlights li {
+    padding: 6px 14px;
+    border-radius: 12px;
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  .points {
+    display: grid;
+    gap: 10px;
+    max-width: 62ch;
+    padding-left: 1.1em;
+    list-style: disc;
+  }
+  .points li::marker {
+    color: var(--md-sys-color-tertiary);
+  }
+  .current .points li::marker {
+    color: inherit;
+  }
+  @media (min-width: 840px) {
+    .job {
+      grid-template-columns: 15rem minmax(0, 1fr);
+      padding: 32px;
+    }
+  }
+</style>

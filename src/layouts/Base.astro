@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+import fontUrl from '@fontsource-variable/google-sans-flex/files/google-sans-flex-latin-rond-normal.woff2?url';
+import { person } from '../data/cv';
+
+const title = `${person.name}, ${person.role}`;
+const description = `CV of ${person.name}, ${person.role} in ${person.city}. ${person.summary}`;
+const pageUrl = new URL(import.meta.env.BASE_URL, Astro.site);
+const imageUrl = new URL('share.png', pageUrl);
+const fontFace = `@font-face{font-family:'Google Sans Flex';src:url(${fontUrl}) format('woff2');font-weight:1 1000;font-display:swap}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#fbfaed" />
+    <link rel="canonical" href={pageUrl} />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}icon.svg`} type="image/svg+xml" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={fontFace}></style>
+    <script is:inline>
+      // Runs before the first paint, so the saved colors never flash.
+      document.documentElement.classList.add('js');
+      try {
+        for (const key of ['theme', 'scheme']) {
+          const value = localStorage.getItem(key);
+          if (value) document.documentElement.dataset[key] = value;
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

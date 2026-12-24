@@ -1,0 +1,110 @@
+---
+import { person, jobs } from '../data/cv';
+import { cvUrl } from '../data/links';
+import ButtonLink from './ButtonLink.astro';
+import Sticker from './Sticker.astro';
+
+const current = jobs.find((job) => job.current)!;
+---
+
+<section id="about" class="intro" aria-labelledby="name">
+  <div class="intro-text">
+    <h1 id="name">{person.name}</h1>
+    <p class="role">{person.role} in {person.city}</p>
+    <p class="summary">{person.summary}</p>
+    <p class="now"><strong>Now:</strong> {current.title} at {current.company}, building Android features for a new virtual bank.</p>
+    <div class="intro-actions">
+      <ButtonLink href={cvUrl} icon="description" newTab>Open CV</ButtonLink>
+      <ButtonLink href="#contact" icon="mail" variant="tonal">Contact</ButtonLink>
+    </div>
+  </div>
+  <div class="intro-stickers" aria-hidden="true">
+    <Sticker shape="9-sided-cookie" morph="4-sided-cookie" color="primary" playful class="letter-t">T</Sticker>
+    <Sticker shape="4-leaf-clover" morph="flower" color="secondary" playful class="letter-a">a</Sticker>
+    <Sticker shape="soft-burst" morph="sunny" color="tertiary" playful class="letter-i">i</Sticker>
+  </div>
+</section>
+
+<style>
+  .intro {
+    display: grid;
+    gap: 32px;
+    align-items: center;
+    padding-block: 72px 24px;
+  }
+  h1 {
+    font-size: clamp(3rem, 1.6rem + 6.4vw, 6rem);
+    font-weight: 800;
+    font-variation-settings: 'ROND' 100;
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .role {
+    margin-top: 20px;
+    font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+    font-weight: 600;
+    color: var(--md-sys-color-primary);
+  }
+  .summary {
+    margin-top: 12px;
+    max-width: 34em;
+    font-size: 1.125rem;
+  }
+  .now {
+    margin-top: 8px;
+    max-width: 34em;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .intro-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .intro-stickers {
+    --size: clamp(104px, 30vw, 168px);
+    position: relative;
+    order: -1;
+    width: calc(var(--size) * 2.55);
+    height: calc(var(--size) * 1.18);
+  }
+  .intro-stickers :global(.sticker) {
+    --m3e-shape-size: var(--size);
+    position: absolute;
+    font-size: calc(var(--size) * 0.52);
+  }
+  .intro-stickers :global(.letter-t) {
+    top: 0;
+    left: 0;
+  }
+  .intro-stickers :global(.letter-a) {
+    top: 16%;
+    left: 31%;
+  }
+  .intro-stickers :global(.letter-i) {
+    top: 2%;
+    left: 61%;
+  }
+  @media (min-width: 840px) {
+    .intro {
+      grid-template-columns: minmax(0, 1fr) auto;
+      min-height: min(100svh, 760px);
+      padding-block: 48px;
+    }
+    .intro-stickers {
+      --size: clamp(150px, 17vw, 230px);
+      order: 0;
+      width: calc(var(--size) * 1.62);
+      height: calc(var(--size) * 2.3);
+    }
+    .intro-stickers :global(.letter-a) {
+      top: 30%;
+      left: 38%;
+    }
+    .intro-stickers :global(.letter-i) {
+      top: 57%;
+      left: 2%;
+    }
+  }
+</style>

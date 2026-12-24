@@ -1,0 +1,287 @@
+@import './themes.css';
+@import './motion.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light dark;
+  --nav-start: 0px;
+  --nav-bottom: 80px;
+}
+:root[data-scheme='light'] {
+  color-scheme: light;
+}
+:root[data-scheme='dark'] {
+  color-scheme: dark;
+}
+
+html {
+  scroll-padding-top: 24px;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--md-sys-color-background);
+  color: var(--md-sys-color-on-background);
+  font-family: 'Google Sans Flex', system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+button,
+input {
+  font: inherit;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+fieldset {
+  margin: 0;
+}
+h3 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  font-variation-settings: 'ROND' 100;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+a {
+  color: var(--md-sys-color-primary);
+}
+:focus-visible {
+  outline: 3px solid var(--md-sys-color-secondary);
+  outline-offset: 2px;
+}
+
+/* Page frame. The width classes are Material's: 600, 840 and 1200 px. */
+.page {
+  position: relative;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: 0 16px calc(var(--nav-bottom) + 32px + env(safe-area-inset-bottom));
+}
+.frame {
+  padding-left: var(--nav-start);
+}
+.clouds {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 900px;
+  background:
+    radial-gradient(48% 46% at 12% 14%, var(--md-sys-color-primary-container), transparent),
+    radial-gradient(46% 52% at 52% 30%, var(--md-sys-color-secondary-container), transparent),
+    radial-gradient(46% 46% at 96% 12%, var(--md-sys-color-tertiary-container), transparent);
+  opacity: 0.55;
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+section {
+  padding-block: 40px;
+}
+.lead {
+  max-width: 62ch;
+  margin-bottom: 24px;
+  font-size: 1.125rem;
+}
+.section-title {
+  width: fit-content;
+  margin: 0 0 28px;
+  padding: 8px 24px 10px;
+  border-radius: 20px;
+  font-size: clamp(1.75rem, 1.5rem + 1.2vw, 2.5rem);
+  font-weight: 700;
+  font-variation-settings: 'ROND' 100;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  rotate: -2deg;
+}
+.on-primary {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+.on-secondary {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+.on-tertiary {
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+/* Material's segmented list: large outer corners, small inner ones. */
+.stack {
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  list-style: none;
+}
+.stack > li {
+  border-radius: 8px;
+  background: var(--md-sys-color-surface-container);
+}
+.stack > li:first-child {
+  border-start-start-radius: 28px;
+  border-start-end-radius: 28px;
+}
+.stack > li:last-child {
+  border-end-start-radius: 28px;
+  border-end-end-radius: 28px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+}
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+.pills li {
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+  font-weight: 500;
+}
+.icon {
+  display: inline-flex;
+  line-height: 1;
+}
+
+/* Stickers: Material shapes, turned to the left as in Motif. */
+.sticker {
+  flex: none;
+  display: inline-block;
+  width: var(--m3e-shape-size, 56px);
+  aspect-ratio: 1;
+  rotate: -12deg;
+  --m3e-shape-size: 56px;
+  --m3e-shape-transition: clip-path var(--md-sys-motion-spring-slow-spatial);
+  font-size: 1.75rem;
+  font-weight: 800;
+  font-variation-settings: 'ROND' 100;
+  line-height: 1;
+  user-select: none;
+}
+.sticker-content {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+.sticker-primary {
+  --m3e-shape-container-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+.sticker-secondary {
+  --m3e-shape-container-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+.sticker-tertiary {
+  --m3e-shape-container-color: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+.sticker:not(:defined) {
+  border-radius: 50%;
+  background: var(--m3e-shape-container-color);
+}
+.intro .sticker-primary {
+  --m3e-shape-container-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+.intro .sticker-secondary {
+  --m3e-shape-container-color: var(--md-sys-color-secondary);
+  color: var(--md-sys-color-on-secondary);
+}
+.intro .sticker-tertiary {
+  --m3e-shape-container-color: var(--md-sys-color-tertiary);
+  color: var(--md-sys-color-on-tertiary);
+}
+
+/* Holds the place of a button until its script has loaded. */
+m3e-button:not(:defined) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+  padding-inline: 24px;
+  border-radius: 28px;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+html:not(.js) m3e-button,
+html:not(.js) .needs-js {
+  display: none;
+}
+
+@media (min-width: 600px) {
+  :root {
+    --nav-start: 96px;
+    --nav-bottom: 0px;
+  }
+  .page {
+    padding-inline: 24px;
+  }
+}
+@media (min-width: 840px) {
+  .page {
+    padding-inline: 40px;
+  }
+  section {
+    padding-block: 56px;
+  }
+}
+@media (min-width: 1200px) {
+  :root {
+    --nav-start: 220px;
+  }
+  .page {
+    padding-inline: 56px;
+  }
+}
+html:not(.js) {
+  --nav-start: 0px;
+  --nav-bottom: 0px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Also reaches the m3e components, whose styles the rule below cannot touch. */
+  :root {
+    --md-sys-motion-spring-fast-spatial: 0ms;
+    --md-sys-motion-spring-default-spatial: 0ms;
+    --md-sys-motion-spring-slow-spatial: 0ms;
+    --md-sys-motion-spring-fast-effects: 0ms;
+    --md-sys-motion-spring-default-effects: 0ms;
+    --md-sys-motion-spring-slow-effects: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media print {
+  .needs-js,
+  .clouds {
+    display: none !important;
+  }
+  .frame {
+    padding: 0;
+  }
+}

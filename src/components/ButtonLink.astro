@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  icon: string;
+  variant?: 'filled' | 'tonal' | 'outlined';
+  newTab?: boolean;
+}
+const { href, icon, variant = 'filled', newTab = false } = Astro.props;
+---
+
+<m3e-button {href} {variant} size="medium" target={newTab ? '_blank' : undefined} rel={newTab ? 'noopener' : undefined}>
+  <span slot="icon" class="icon"><Icon name={icon} /></span><slot />
+</m3e-button>
+<noscript><a href={href}><slot /></a></noscript>
+
+<script>
+  import '@m3e/web/button';
+</script>

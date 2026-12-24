@@ -1,0 +1,76 @@
+---
+import { person, skills } from '../data/cv';
+import SectionTitle from './SectionTitle.astro';
+---
+
+<section id="skills" aria-labelledby="skills-title">
+  <SectionTitle id="skills-title" color="secondary">Skills</SectionTitle>
+  <p class="lead">{person.about}</p>
+  <div class="groups">
+    {
+      skills.map((group) => (
+        <div class="group">
+          <h3>{group.name}</h3>
+          <ul class="pills">
+            {group.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .groups {
+    display: grid;
+    gap: 12px;
+  }
+  .group {
+    padding: 24px;
+    border-radius: 28px;
+    background: var(--md-sys-color-surface-container);
+  }
+  .group:first-child {
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+  }
+  .group .pills {
+    margin-top: 16px;
+  }
+  .group:first-child .pills {
+    font-size: 1.0625rem;
+  }
+  @media (min-width: 600px) {
+    .groups {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .group:nth-child(1) {
+      grid-column: 1 / -1;
+    }
+    .group:nth-child(n + 2) {
+      grid-column: span 3;
+    }
+  }
+  @media (min-width: 1200px) {
+    .groups {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .group:nth-child(1) {
+      grid-column: span 7;
+    }
+    .group:nth-child(2) {
+      grid-column: span 5;
+    }
+    .group:nth-child(3) {
+      grid-column: span 5;
+    }
+    .group:nth-child(4) {
+      grid-column: span 4;
+    }
+    .group:nth-child(5) {
+      grid-column: span 3;
+    }
+  }
+</style>
