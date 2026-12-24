@@ -20,15 +20,44 @@ function update() {
   select((current ?? sections[0]).id);
 }
 
+/**
+ * True while the page scrolls to a link that was clicked. The sections on the way are not marked
+ * then, because each one would light up for a moment.
+ */
+let jumping = false;
+let jumpEnd = 0;
+
+/** Ends the jump once the page has not scrolled for a moment. */
+function waitForJumpEnd() {
+  clearTimeout(jumpEnd);
+  jumpEnd = window.setTimeout(() => (jumping = false), 200);
+}
+
+document.addEventListener('click', (event) => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+  const link = (event.target as Element).closest('[href^="#"]');
+  const id = link?.getAttribute('href')?.slice(1);
+  if (!id || !sections.some((section) => section.id === id)) return;
+  jumping = true;
+  select(id);
+  waitForJumpEnd();
+});
+
+// Someone who scrolls during a jump takes over, so the marking follows the page again.
+for (const type of ['wheel', 'touchmove', 'keydown']) {
+  addEventListener(type, () => (jumping = false), { passive: true });
+}
+
 let waiting = false;
 addEventListener(
   'scroll',
   () => {
+    if (jumping) return waitForJumpEnd();
     if (waiting) return;
     waiting = true;
     requestAnimationFrame(() => {
       waiting = false;
-      update();
+      if (!jumping) update();
     });
   },
   { passive: true },
