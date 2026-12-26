@@ -134,8 +134,8 @@ export const projects = {
   skills: {
     name: 'Tai Android Skills',
     url: 'https://github.com/phuongtai2003/tai-android-skills',
-    text: 'Eight Claude Code skills that take an Android feature from the first idea to tested code, and one more that runs them in one go. Each step ends in a file you can read, correct and approve.',
-    steps: ['Explore', 'Requirements', 'Clarification', 'Design', 'Splitting', 'Planning', 'Implementation', 'Testing'],
+    text: 'Nine Claude Code skills that take an Android feature from the first idea to code that is tested and checked for security problems, and one more that runs them in one go. Each step ends in a file you can read, correct and approve.',
+    steps: ['Explore', 'Requirements', 'Clarification', 'Design', 'Splitting', 'Planning', 'Implementation', 'Testing', 'Security testing'],
     tech: ['Claude Code', 'Kotlin', 'Shell'],
   },
 };
